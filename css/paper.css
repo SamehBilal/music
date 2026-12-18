@@ -308,3 +308,4 @@ body.has-dock { padding-bottom: calc(var(--dock) + 24px + env(safe-area-inset-bo
 .tt-tracks button { font: 500 13px/1.5 var(--sans); }
 .tt-name { border: 1px solid var(--edge); border-radius: 99px; background: var(--fill); padding: 5px 10px; font-family: var(--sans); }
 .brand span { letter-spacing: .34em !important; }
+#qFav[aria-pressed="true"] svg, .img-wrap .fav, .tape__fav { fill: var(--stop); stroke: var(--stop); }
