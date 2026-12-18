@@ -12,6 +12,12 @@ To try it with a full library: More → Add sample albums. That adds 11 albums a
 a month of listening history, play counts, some memorised surahs and three favourite reciters. History and
 memorisation are only filled in when there are none yet. More → Remove sample albums takes all of it away again.
 
+## Look
+The whole page follows the books app (Maktabty): warm paper and ink, the name in the middle of the top bar with the
+section tabs under it, cream capsule buttons with the chosen one in solid ink, Noto Kufi Arabic with Amiri for titles,
+paper grain and ink pointers. It all lives in `css/paper.css`, loaded after the section sheets, so each template keeps
+its own shapes and movement.
+
 ## Sections
 - **Most loved**: the albums, tapes and reciters marked ♥, on a 3D CD shelf. Drag or swipe it, arrow keys browse,
   Enter opens a case.

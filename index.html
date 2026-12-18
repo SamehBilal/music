@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Samā'ī · سماعي</title>
   <meta name="description" content="My music, songs, anasheed and Quran: play them, keep them offline, and know what I already have.">
-  <meta name="theme-color" content="#15151c">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#EDEBE6">
+  <meta name="color-scheme" content="light">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/samai.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icons/samai-192.png">
@@ -18,11 +18,13 @@
   <link rel="stylesheet" href="assets/fonts/amiri/amiri.css">
   <link rel="stylesheet" href="assets/fonts/markazi-text/markazi-text.css">
   <link rel="stylesheet" href="assets/fonts/noto-sans-arabic/noto-sans-arabic.css">
+  <link rel="stylesheet" href="assets/fonts/noto-kufi-arabic/noto-kufi-arabic.css">
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/shelf.css">
   <link rel="stylesheet" href="css/records.css">
   <link rel="stylesheet" href="css/cassette.css">
   <link rel="stylesheet" href="css/tempo.css">
+  <link rel="stylesheet" href="css/paper.css">
 </head>
 <body>
   <svg class="sprite" aria-hidden="true">
@@ -54,14 +56,15 @@
 
   <!-- ===== Header: the name, the search ("Do I have it?"), Add and More ===== -->
   <header class="bar" id="bar">
-    <a class="brand" href="#loved" aria-label="Samā'ī, top of the page" data-t-label><i aria-hidden="true"></i><b>Samā'ī</b><span lang="ar">سماعي</span></a>
     <div class="search" role="search">
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Do I have it? Search songs, albums, reciters, surahs…" data-t-ph aria-label="Search" aria-controls="answer">
       <div class="answer" id="answer" hidden></div>
     </div>
-    <button class="btn add" id="addBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t>Add</span></button>
-    <button class="btn icon" id="moreBtn" type="button" popovertarget="menu" aria-label="More" data-t-label><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+    <a class="brand" href="#loved" aria-label="Samā'ī, top of the page" data-t-label><b lang="ar">سماعي</b><span>SAMAI</span></a>
+    <div class="bar__acts">
+      <button class="btn add" id="addBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t>Add</span></button>
+      <button class="btn icon" id="moreBtn" type="button" popovertarget="menu" aria-label="More" data-t-label><svg aria-hidden="true"><use href="#i-more"/></svg></button>
     <div class="menu" id="menu" popover>
       <button type="button" data-do="import" data-t>Import audio files</button>
       <button type="button" data-do="folder" data-t>Import a folder</button>
@@ -80,6 +83,15 @@
       <button type="button" data-do="app" id="appMenu" data-t>Install the app</button>
       <button type="button" data-do="about" data-t>About and credits</button>
     </div>
+    </div>
+    <nav class="strip" id="strip" aria-label="Sections" data-t-label>
+      <a href="#loved"><span data-t>Most loved</span></a>
+      <a href="#records"><span data-t>Songs &amp; music</span> <b id="nRecords">0</b></a>
+      <a href="#anasheed"><span data-t>Anasheed</span> <b id="nTapes">0</b></a>
+      <a href="#quran"><span data-t>Quran</span> <b id="nQuran">114</b></a>
+      <a href="#wish"><span data-t>To listen</span> <b id="nWish">0</b></a>
+      <a href="#reports"><span data-t>Reports</span></a>
+    </nav>
   </header>
 
   <main id="top">
@@ -111,14 +123,6 @@
       <button class="close" id="shelfClose" type="button" data-t>Close</button>
     </section>
 
-    <!-- ===== Section strip ===== -->
-    <nav class="strip" id="strip" aria-label="Sections" data-t-label>
-      <a href="#records"><span data-t>Songs &amp; music</span> <b id="nRecords">0</b></a>
-      <a href="#anasheed"><span data-t>Anasheed</span> <b id="nTapes">0</b></a>
-      <a href="#quran"><span data-t>Quran</span> <b id="nQuran">114</b></a>
-      <a href="#wish"><span data-t>To listen</span> <b id="nWish">0</b></a>
-      <a href="#reports"><span data-t>Reports</span></a>
-    </nav>
 
     <!-- ===== Now playing: a piano that lights with the music (Musical Interactions), or a voice wave ===== -->
     <section class="nowband" id="nowband" aria-label="Now playing" data-t-label>

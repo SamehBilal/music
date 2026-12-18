@@ -1,7 +1,7 @@
 // The saved copy of the page opens first, so it doesn't wait for the connection, and it works offline.
 // VERSION is a fingerprint of the files below. After changing any of them run: node tests/sw.test.js --stamp
 // Audio is never cached here: imported files and saved recitations live in IndexedDB, and streams pass straight through.
-const VERSION = 'c7f972dc4a';
+const VERSION = '9c5b6dc9b5';
 const NAME = 'samai-' + VERSION;
 const FILES = [
   'index.html',
@@ -11,6 +11,7 @@ const FILES = [
   'css/records.css',
   'css/cassette.css',
   'css/tempo.css',
+  'css/paper.css',
   'js/i18n.js',
   'js/match.js',
   'js/store.js',
@@ -42,6 +43,9 @@ const FILES = [
   'assets/fonts/markazi-text/markazi-text.css',
   'assets/fonts/markazi-text/markazi-text-arabic.woff2',
   'assets/fonts/noto-sans-arabic/noto-sans-arabic.css',
+  'assets/fonts/noto-kufi-arabic/noto-kufi-arabic.css',
+  'assets/fonts/noto-kufi-arabic/noto-kufi-arabic-arabic.woff2',
+  'assets/fonts/noto-kufi-arabic/noto-kufi-arabic-latin.woff2',
   'assets/fonts/noto-sans-arabic/noto-sans-arabic-arabic.woff2',
   'assets/fx/noise.mp3.js',
   'assets/fx/room1.mp3.js',

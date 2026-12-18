@@ -566,3 +566,17 @@
     }
   });
 })();
+
+// The section tab of whatever is on screen, in solid ink (as in the books app).
+addEventListener('DOMContentLoaded', () => {
+  const links = [...document.querySelectorAll('#strip a')], seen = new Map();
+  const io = new IntersectionObserver(es => {
+    for (const e of es) seen.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+    const best = [...seen].sort((a, b) => b[1] - a[1])[0];
+    for (const a of links) {
+      const on = best && best[1] > 0 && a.getAttribute('href') === '#' + best[0];
+      if (on && !a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); const st = a.parentElement; st.scrollTo({ left: a.offsetLeft - (st.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' }); } else if (!on) a.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-160px 0px -35% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+  for (const a of links) { const s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); }
+});
