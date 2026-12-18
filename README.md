@@ -7,6 +7,11 @@ Open `index.html`, or serve the folder (`node tools/serve.js`, then http://local
 "Install the app". Everything lives in this browser's IndexedDB; More → Save a backup file moves it to another device
 (imported audio files aren't in backups).
 
+To try it with a full library: More → Add sample albums. That adds 11 albums across songs, music and anasheed
+(most are dummies with made-up titles and artists, all playing the bundled demo remixes), 5 entries to listen to,
+a month of listening history, play counts, some memorised surahs and three favourite reciters. History and
+memorisation are only filled in when there are none yet. More → Remove sample albums takes all of it away again.
+
 ## Sections
 - **Most loved**: the albums, tapes and reciters marked ♥, on a 3D CD shelf. Drag or swipe it, arrow keys browse,
   Enter opens a case.

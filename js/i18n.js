@@ -146,7 +146,7 @@
     "Stops at the end of this track.": "يتوقف في نهاية هذا المقطع.",
     "Stops in {m} minutes.": "يتوقف بعد {m} دقيقة.",
     "Sleep timer off.": "أُوقف مؤقت النوم.",
-    "Your library is empty. Try it with three sample albums?": "مكتبتك فارغة. أتجربها بثلاثة ألبومات تجريبية؟",
+    "Your library is empty. Try it with sample albums?": "مكتبتك فارغة. أتجربها بألبومات تجريبية؟",
     "Add samples": "أضف التجريبية",
     "This file is no longer stored here. Add it again from the album.": "لم يعد هذا الملف محفوظًا هنا. أضفه من جديد من الألبوم.",
     "Offline: this one needs the internet.": "دون اتصال: هذا يحتاج إلى الإنترنت.",

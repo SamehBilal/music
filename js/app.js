@@ -376,19 +376,43 @@
 
   // ---------- Samples ----------
   async function addSamples() {
-    const albums = [], tracks = [];
+    const albums = [], tracks = [], day = 864e5;
     for (const s of window.SAMPLES) {
       if (data.byId.has(s.album.id)) continue;
-      const a = Store.album(s.album); albums.push(a);
-      s.tracks.forEach(([title, file], i) => tracks.push(Store.track({ id: 't-' + a.id.slice(2) + '-' + i, title, artist: a.artist, n: i + 1, url: `assets/demo/${file}.mp3` }, a.id)));
+      const a = Store.album(s.album); a.added = Date.now() - albums.length * 3 * day; albums.push(a);
+      s.tracks.forEach(([title, file, plays], i) => tracks.push(Store.track({ id: 't-' + a.id.slice(2) + '-' + i, title, artist: a.artist, n: i + 1,
+        url: `assets/demo/${file}.mp3`, plays: plays || 0, last: plays ? Date.now() - ((i * 5 + albums.length) % 20) * day : 0 }, a.id)));
     }
-    await Store.putAlbums(albums); await Store.putTracks(tracks); await refresh();
+    await Store.putAlbums(albums); await Store.putTracks(tracks);
+    // Listening history, memorization and favourite reciters, only where there are none yet.
+    const st = window.SAMPLE_STATS?.(), mark = {};
+    if (st) {
+      if (!(await Store.get('log'))) { await Store.set('log', st.log); mark.log = true; }
+      if (!Object.keys((await Store.get('hifz')) || {}).length) { await Store.set('hifz', st.hifz); mark.hifz = true; }
+      const q = (await Store.get('quran')) || {};
+      if (!Object.keys(q.plays || {}).length && !(q.fav || []).length) {
+        const R = window.QURAN.RECITERS, fav = st.reciters.map(x => typeof x === 'string' ? x : (r => r && r[0] + ':0')(R.find(r => x.test(r[2])))).filter(Boolean);
+        await Store.set('quran', { ...q, plays: st.quranPlays, fav }); mark.quran = true;
+      }
+      if (Object.keys(mark).length) await Store.set('sampleStats', mark);
+      await window.Quran?.reload();
+    }
+    await refresh();
     toast(T('Sample albums added. More > Remove sample albums clears them.'));
   }
   async function removeSamples() {
     const ids = data.albums.filter(a => a.sample).map(a => a.id);
     if (!ids.length) return toast(T('There are no sample albums.'));
-    await Store.removeAlbums(ids); await refresh(); toast(T('Sample albums removed.'));
+    await Store.removeAlbums(ids);
+    const mark = await Store.get('sampleStats');
+    if (mark) {
+      if (mark.log) await Store.set('log', null);
+      if (mark.hifz) await Store.set('hifz', {});
+      if (mark.quran) { const q = (await Store.get('quran')) || {}; await Store.set('quran', { ...q, plays: {}, fav: [] }); }
+      await Store.set('sampleStats', null);
+      await window.Quran?.reload();
+    }
+    await refresh(); toast(T('Sample albums removed.'));
   }
 
   // ---------- About ----------
@@ -417,7 +441,7 @@
       samples: addSamples, unsample: removeSamples, lang: () => I18N.set(I18N.lang === 'ar' ? 'en' : 'ar'), about,
       add: () => openEdit(null), search: () => q.focus(), quran: () => { location.hash = '#quran'; },
     }[what];
-    go?.();
+    return go?.();
   }
   $('menu').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && b.dataset.do !== 'app') act(b.dataset.do); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-do]:not(#menu [data-do])'); if (b) act(b.dataset.do); const i = e.target.closest('[data-import]'); if (i) openImport(i.dataset.import); });
@@ -538,7 +562,7 @@
     // An empty library offers the sample albums.
     if (!data.albums.length && !localStorage.getItem('samai-offered')) {
       localStorage.setItem('samai-offered', '1');
-      toast(T('Your library is empty. Try it with three sample albums?'), addSamples, T('Add samples'));
+      toast(T('Your library is empty. Try it with sample albums?'), addSamples, T('Add samples'));
     }
   });
 })();
