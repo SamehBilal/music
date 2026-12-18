@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samā'ī · سماعي</title>
+  <meta name="description" content="My music, songs, anasheed and Quran: play them, keep them offline, and know what I already have.">
+  <meta name="theme-color" content="#15151c">
+  <meta name="color-scheme" content="dark light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/samai.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/samai-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="سماعي">
+  <link rel="stylesheet" href="assets/fonts/quicksand-arapey/quicksand-arapey.css">
+  <link rel="stylesheet" href="assets/fonts/lato/lato.css">
+  <link rel="stylesheet" href="assets/fonts/gochi-hand/gochi-hand.css">
+  <link rel="stylesheet" href="assets/fonts/amiri/amiri.css">
+  <link rel="stylesheet" href="assets/fonts/markazi-text/markazi-text.css">
+  <link rel="stylesheet" href="assets/fonts/noto-sans-arabic/noto-sans-arabic.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/shelf.css">
+  <link rel="stylesheet" href="css/records.css">
+  <link rel="stylesheet" href="css/cassette.css">
+  <link rel="stylesheet" href="css/tempo.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M15 10c0 .3-.3.5-.3.5l-8.6 5.3c-.6.4-1.1.1-1.1-.7V4.9c0-.8.5-1.1 1.1-.7l8.6 5.3s.3.2.3.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M15 3h-2c-.6 0-1 0-1 .6v12.8c0 .6.4.6 1 .6h2c.6 0 1 0 1-.6V3.6c0-.6-.4-.6-1-.6zM7 3H5c-.6 0-1 0-1 .6v12.8c0 .6.4.6 1 .6h2c.6 0 1 0 1-.6V3.6C8 3 7.6 3 7 3z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 20 20"><path d="M4 4h2v12H4zM16 4.6v10.8c0 .7-.6 1-1.1.6L7.4 10.6a.8.8 0 0 1 0-1.2l7.5-5.4c.5-.4 1.1 0 1.1.6z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 20 20"><path d="M14 4h2v12h-2zM4 4.6v10.8c0 .7.6 1 1.1.6l7.5-5.4a.8.8 0 0 0 0-1.2L5.1 4c-.5-.4-1.1 0-1.1.6z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="1.2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5 5-1.4 1.4-5-5A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M11 3h2v11.2l4.6-4.6L19 11l-7 7-7-7 1.4-1.4 4.6 4.6zM4 19h16v2H4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12.3 2a10 10 0 1 0 9.7 12.3A8 8 0 0 1 12.3 2z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h12v2H3zm0 6h12v2H3zm0 6h8v2H3zm14-2.8V5h5v2h-3v10a3 3 0 1 1-2-2.8z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M7.3 24c-.1 0-.4 0-.5-.1L.1 17.2c0-.1-.1-.1-.1-.3v-.3l.1-.3 6.7-6.6c.4-.2.8-.2 1 0s.3.6 0 .9l-5.6 5.6h29.1c.4 0 .7.3.7.7s-.3.7-.7.7H2.4l5.4 5.5c.3.3.3.6 0 .9 0 .3-.3.3-.5.3z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 17.3V20h2.7l8-8L12 9.3zM19.7 7a1 1 0 0 0 0-1.4l-1.3-1.3a1 1 0 0 0-1.4 0l-1.6 1.6L18 8.6z"/></symbol>
+    <symbol id="i-vinyl" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="16" cy="16" r="5" /><circle cx="16" cy="16" r="1.4" fill="#fff"/></symbol>
+    <symbol id="i-room0" viewBox="0 0 24 24"><path d="M12 10.5c-6.1 0-11 2.4-11 5.3S5.9 21 12 21s11-2.4 11-5.3-4.9-5.2-11-5.2zm0 6.1c-1.4 0-2.6-.5-2.6-1s1.2-1 2.6-1 2.6.5 2.6 1-1.2 1-2.6 1z"/><path d="M19 2.9h.4v4.7c0 .6-.6 1-1.4 1s-1.4-.5-1.4-1 .6-1 1.4-1c.4 0 .8.1 1 .3V4.5l-3.2.7v3.1c0 .6-.6 1-1.4 1s-1.4-.5-1.4-1 .6-1 1.4-1c.4 0 .8.1 1 .3v-4z"/></symbol>
+    <symbol id="i-room1" viewBox="0 0 30 30"><path d="M26.8 6.4l.3-.3a1 1 0 0 0 0-1.5l-1.8-1.8a1 1 0 0 0-1.4 0l-.3.3-.2-.1a.6.6 0 0 0-.8.8l.3.2-.2.2-.3-.2a.6.6 0 0 0-.8.8l.4.3-.2.3a1 1 0 0 0-.3.9l-5.5 5.5c-.8-.5-1.6-.7-2.5-.7-1.2 0-2.3.5-3.1 1.4-.4.4-.7 1-.9 1.6-.1.4-.5.6-.9.7-1.2 0-3 .3-4.2 1.6C3 17.7 2.4 19.3 2.5 21c.1 1.5.9 3.1 2.2 4.4 1.3 1.3 2.8 2 4.4 2.1h.5c1.5 0 2.9-.6 4.1-1.7 1.2-1.2 1.5-3 1.6-4.2 0-.4.3-.8.7-.9.7-.2 1.2-.5 1.6-.9.9-.9 1.4-2 1.4-3.1 0-.8-.2-1.7-.7-2.5l5.5-5.5c.4.1.7 0 .9-.3l.2-.3.4.4a.6.6 0 0 0 .8-.8l-.3-.3.2-.2.3.3a.6.6 0 0 0 .8-.8zM13.3 18.8a2.1 2.1 0 1 1 0-4.3 2.1 2.1 0 0 1 0 4.3z"/></symbol>
+    <symbol id="i-room2" viewBox="0 0 32 32"><path d="M15 1.5c-.3 0-.5.2-.5.4v1c-.5.2-.9.7-.9 1.3v3c-2.1.6-3.8 2.5-4 4.7v4.6l-.5.2v-2.8c0-.3-.2-.5-.5-.5V9.8h.5V6.1c0-.6-.4-1.1-.9-1.3v-1h-1v1c-.5.2-.9.7-.9 1.3v8.3c-.3 0-.5.2-.5.5v2.8H4v11.5h22V16.9h-.5v-2.8c0-.3-.2-.5-.5-.5V6.1c0-.6-.4-1.1-.9-1.3v-1h-1v1c-.5.2-.9.7-.9 1.3v3.7h.5v3.8c-.3 0-.5.2-.5.5v2.8l-.5-.2v-4.6c-.2-2.3-1.8-4.2-4-4.7v-3c0-.6-.4-1.1-.9-1.3v-1c0-.2-.2-.4-.5-.4zM13.8 23h2.3v5.2h-2.3z"/></symbol>
+    <symbol id="i-room3" viewBox="0 0 32 32"><path d="M16 7c-7.7 0-14 3-14 6.7v7.6C2 25 8.3 28 16 28s14-3 14-6.7v-7.6C30 10 23.7 7 16 7zm0 3c5.5 0 9.5 2 9.5 3.7S21.5 17.4 16 17.4s-9.5-2-9.5-3.7S10.5 10 16 10zm0 2.3c-3 0-5 .8-5 1.5s2 1.5 5 1.5 5-.8 5-1.5-2-1.5-5-1.5z"/></symbol>
+    <symbol id="i-star8" viewBox="0 0 100 100"><path d="M50 2 61 26 86 14 74 39 98 50 74 61 86 86 61 74 50 98 39 74 14 86 26 61 2 50 26 39 14 14 39 26z"/></symbol>
+  </svg>
+
+  <!-- ===== Header: the name, the search ("Do I have it?"), Add and More ===== -->
+  <header class="bar" id="bar">
+    <a class="brand" href="#loved" aria-label="Samā'ī, top of the page" data-t-label><i aria-hidden="true"></i><b>Samā'ī</b><span lang="ar">سماعي</span></a>
+    <div class="search" role="search">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Do I have it? Search songs, albums, reciters, surahs…" data-t-ph aria-label="Search" aria-controls="answer">
+      <div class="answer" id="answer" hidden></div>
+    </div>
+    <button class="btn add" id="addBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-t>Add</span></button>
+    <button class="btn icon" id="moreBtn" type="button" popovertarget="menu" aria-label="More" data-t-label><svg aria-hidden="true"><use href="#i-more"/></svg></button>
+    <div class="menu" id="menu" popover>
+      <button type="button" data-do="import" data-t>Import audio files</button>
+      <button type="button" data-do="folder" data-t>Import a folder</button>
+      <button type="button" data-do="link" data-t>Add a link to an audio file</button>
+      <button type="button" data-do="quick" data-t>Add a list to listen to later</button>
+      <hr>
+      <button type="button" data-do="queue" data-t>Up next</button>
+      <button type="button" data-do="reports" data-t>Reports</button>
+      <hr>
+      <button type="button" data-do="backup" data-t>Save a backup file</button>
+      <button type="button" data-do="restore" data-t>Restore from a backup</button>
+      <button type="button" data-do="samples" data-t>Add sample albums</button>
+      <button type="button" data-do="unsample" data-t>Remove sample albums</button>
+      <hr>
+      <button type="button" data-do="lang" id="langBtn">العربية</button>
+      <button type="button" data-do="app" id="appMenu" data-t>Install the app</button>
+      <button type="button" data-do="about" data-t>About and credits</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== Most loved: Disc Shelf (Pavel Troshkin) ===== -->
+    <section class="library" id="loved" aria-labelledby="loved-h" dir="ltr">
+      <div class="backdrops" id="backdrops" aria-hidden="true"></div>
+      <svg class="streaks" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-100 330 C 300 230, 700 420, 1000 300 S 1500 200, 1700 280"/><path d="M-100 420 C 400 360, 800 500, 1150 380 S 1500 330, 1700 360"/><path d="M-100 250 C 350 300, 900 180, 1250 260 S 1550 300, 1700 230"/></svg>
+      <header class="top">
+        <h2 class="brand-s" id="loved-h"><i aria-hidden="true"></i><span data-t>Most loved</span></h2>
+        <p class="count"><b id="shelfAt">0</b> / <span id="shelfAll">0</span></p>
+      </header>
+      <div class="shelf" id="shelf" tabindex="0" aria-label="Most loved shelf. Left and right arrows browse; Enter opens the album, Escape closes it." data-t-label>
+        <ol class="cases" id="cases"></ol>
+        <div class="mirror" aria-hidden="true"><ol class="cases reflect" id="casesMirror"></ol></div>
+        <button class="open-hit" id="openHit" type="button" aria-label="Open the album" data-t-label></button>
+        <p class="hint" id="hint" aria-hidden="true"><span class="label"><span class="on-hover" data-t>drag the shelf, or click a case</span><span class="on-touch" data-t>swipe the shelf, or tap a case</span></span><svg viewBox="0 0 50 100"><path d="M2 98 C 1 60, 18 24, 48 3 M33 5 L49 2 L45 19"/></svg></p>
+        <div class="shelf-empty" id="shelfEmpty" hidden>
+          <p data-t>Your most loved albums, anasheed and reciters stand here.</p>
+          <p class="sub" data-t>Press ♥ on anything you love to put it on the shelf.</p>
+        </div>
+      </div>
+      <div class="titles" id="titles" aria-live="polite"></div>
+      <div class="case-actions" id="caseActions"></div>
+      <footer class="keys" aria-hidden="true">
+        <span><kbd>←</kbd><kbd>→</kbd> <span data-t>Browse</span></span>
+        <span class="when-shut"><kbd>Enter</kbd> <span data-t>Open</span></span>
+        <span class="when-open"><kbd>Esc</kbd> <span data-t>Close</span></span>
+      </footer>
+      <button class="close" id="shelfClose" type="button" data-t>Close</button>
+    </section>
+
+    <!-- ===== Section strip ===== -->
+    <nav class="strip" id="strip" aria-label="Sections" data-t-label>
+      <a href="#records"><span data-t>Songs &amp; music</span> <b id="nRecords">0</b></a>
+      <a href="#anasheed"><span data-t>Anasheed</span> <b id="nTapes">0</b></a>
+      <a href="#quran"><span data-t>Quran</span> <b id="nQuran">114</b></a>
+      <a href="#wish"><span data-t>To listen</span> <b id="nWish">0</b></a>
+      <a href="#reports"><span data-t>Reports</span></a>
+    </nav>
+
+    <!-- ===== Now playing: a piano that lights with the music (Musical Interactions), or a voice wave ===== -->
+    <section class="nowband" id="nowband" aria-label="Now playing" data-t-label>
+      <svg class="keysviz" id="keysviz" viewBox="0 0 1040 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="wave" id="bandWave" aria-hidden="true"></div>
+      <div class="nowtext"><p class="kicker" id="bandKicker" data-t>Nothing playing</p><h2 id="bandTitle" dir="auto">Samā'ī · سماعي</h2><p id="bandSub" dir="auto"></p></div>
+    </section>
+
+    <!-- ===== Songs & music: Interactive Record Player (Codrops) ===== -->
+    <section class="shop" id="records" aria-labelledby="records-h">
+      <header class="shop__head">
+        <h2 id="records-h"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><span data-t>Songs &amp; music</span></h2>
+        <p class="shop__tag" data-t>Your own record shop. Every album you have, ready to spin.</p>
+        <div class="shop__tools">
+          <div class="seg" role="group" aria-label="Show" data-t-label>
+            <button type="button" data-kind="all" aria-pressed="true" data-t>All</button>
+            <button type="button" data-kind="song" aria-pressed="false" data-t>Songs</button>
+            <button type="button" data-kind="music" aria-pressed="false" data-t>Music</button>
+          </div>
+          <select id="recSort" aria-label="Sort" data-t-label>
+            <option value="added" data-t>Newest first</option>
+            <option value="artist" data-t>By artist</option>
+            <option value="title" data-t>By title</option>
+            <option value="year" data-t>By year</option>
+            <option value="plays" data-t>Most played</option>
+          </select>
+          <button class="pill" type="button" data-import="song" data-t>Import songs</button>
+          <button class="pill" type="button" data-import="music" data-t>Import music</button>
+        </div>
+      </header>
+      <ul class="grid" id="grid"></ul>
+      <p class="empty" id="gridEmpty" hidden data-t>No albums yet. Import audio files, or add the sample albums from More.</p>
+    </section>
+
+    <!-- ===== Anasheed: Cassette Tape Player (sankar254 / Inspired Monster) ===== -->
+    <section class="tapes" id="anasheed" aria-labelledby="tapes-h">
+      <header class="tapes__head">
+        <h2 id="tapes-h" data-t>Anasheed</h2>
+        <p data-t>Islamic songs on tape, the way they used to be passed around.</p>
+        <button class="pill" type="button" data-import="nasheed" data-t>Import anasheed</button>
+      </header>
+      <div class="tapes__room">
+        <div class="deck-col">
+          <div class="wrapper" id="deck">
+            <div class="polka-dot"></div>
+            <div class="player-wrapper">
+              <div class="player-container">
+                <div class="player">
+                  <div class="cassete" id="deckTape">
+                    <p class="cassete__label" id="deckLabel" dir="auto" data-t>Put a tape in</p>
+                    <div class="rotator-container">
+                      <div class="cog left-cog"><div class="chil1"></div><div class="chil2"></div><div class="cog-img"><svg viewBox="0 0 28 28"><path d="M23.9 13l4.1-2.3-4.1-7.1-4.1 2.3-1.6-.8V.3H9.9v4.8l-1.7.8-4.1-2.3L0 10.7 4.1 13V15L0 17.3l4.1 7.1 4.1-2.3 1.6 1v4.7h8.2v-4.7l1.6-1 4.1 2.3 4.1-7.1-4.1-2.3V13zM14 16.7a2.6 2.6 0 1 1 0-5.3 2.6 2.6 0 0 1 0 5.3z"/></svg></div></div>
+                      <div class="cog right-cog"><div class="chil1"></div><div class="chil2"></div><div class="cog-img"><svg viewBox="0 0 28 28"><path d="M23.9 13l4.1-2.3-4.1-7.1-4.1 2.3-1.6-.8V.3H9.9v4.8l-1.7.8-4.1-2.3L0 10.7 4.1 13V15L0 17.3l4.1 7.1 4.1-2.3 1.6 1v4.7h8.2v-4.7l1.6-1 4.1 2.3 4.1-7.1-4.1-2.3V13zM14 16.7a2.6 2.6 0 1 1 0-5.3 2.6 2.6 0 0 1 0 5.3z"/></svg></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="screws one"></div><div class="screws two"></div><div class="screws three"></div><div class="screws four"></div>
+                <div class="base"><div class="bottom-base"></div></div>
+              </div>
+            </div>
+            <p class="counter" id="deckCounter" aria-live="off">000</p>
+            <div class="controls-container">
+              <button class="btn play" id="deckPlay" type="button" aria-label="Play" data-t-label></button>
+              <button class="btn" id="deckRew" type="button" aria-label="Rewind; hold to wind back" data-t-label></button>
+              <button class="btn stop" id="deckStop" type="button" aria-label="Stop" data-t-label></button>
+              <button class="btn" id="deckFf" type="button" aria-label="Fast forward; hold to wind on" data-t-label></button>
+            </div>
+          </div>
+          <ol class="side" id="deckSide"></ol>
+        </div>
+        <ul class="rack" id="rack"></ul>
+      </div>
+      <p class="empty" id="rackEmpty" hidden data-t>No tapes yet. Import anasheed to fill the rack.</p>
+    </section>
+
+    <!-- ===== Quran: Musical Interactions bands ===== -->
+    <section class="tempo quran" id="quran" aria-labelledby="quran-h">
+      <div class="q-hero">
+        <div class="q-wave" id="qWave" aria-hidden="true"></div>
+        <p class="q-kicker" data-t>Listen · memorize · keep it with you</p>
+        <h2 id="quran-h" lang="ar" dir="rtl">القرآن الكريم</h2>
+        <p class="q-now" id="qNow" dir="auto"></p>
+        <div class="q-reciter">
+          <label><span data-t>Reciter</span>
+            <input id="qReciter" list="qReciters" autocomplete="off" dir="auto"></label>
+          <datalist id="qReciters"></datalist>
+          <label><span data-t>Recitation</span><select id="qMoshaf" dir="auto"></select></label>
+          <button class="heart" id="qFav" type="button" aria-pressed="false" aria-label="Put this reciter on the Most loved shelf" data-t-label><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+        </div>
+        <div class="q-tools">
+          <button class="pill" id="qContinue" type="button" hidden></button>
+          <button class="pill" id="qRepeat" type="button" aria-pressed="false" data-t>Repeat the surah</button>
+          <button class="pill" id="qAll" type="button" data-t>Download all for offline</button>
+        </div>
+        <p class="q-down" id="qDown" hidden></p>
+      </div>
+      <div class="q-hifz">
+        <div class="q-hifz__text"><h3 data-t>Memorization</h3><p id="hifzSum"></p></div>
+        <div class="bar"><i id="hifzBar"></i><i id="hifzBar2"></i></div>
+        <p class="q-legend"><span class="k done" data-t>Memorized</span><span class="k learning" data-t>Learning</span><span class="k revise" data-t>Revising</span></p>
+      </div>
+      <div class="q-list">
+        <div class="q-filter">
+          <input id="qFind" type="search" placeholder="Find a surah: name or number" data-t-ph aria-label="Find a surah" data-t-label dir="auto">
+          <div class="seg" role="group" aria-label="Show" data-t-label id="qShow">
+            <button type="button" data-show="all" aria-pressed="true" data-t>All</button>
+            <button type="button" data-show="hifz" aria-pressed="false" data-t>Memorized</button>
+            <button type="button" data-show="learning" aria-pressed="false" data-t>Learning</button>
+            <button type="button" data-show="offline" aria-pressed="false" data-t>Saved offline</button>
+          </div>
+        </div>
+        <ol class="surahs" id="surahs"></ol>
+      </div>
+    </section>
+
+    <!-- ===== To listen ===== -->
+    <section class="tempo wish" id="wish" aria-labelledby="wish-h">
+      <header><h2 id="wish-h" data-t>To listen</h2><p data-t>Songs, albums and anasheed you want to find, hear or download.</p>
+        <button class="pill" type="button" data-do="quick" data-t>Add a list</button></header>
+      <ul class="wishes" id="wishes"></ul>
+      <p class="empty" id="wishEmpty" hidden data-t>Nothing waiting. Search for something you don't have and add it here.</p>
+    </section>
+
+    <!-- ===== Reports ===== -->
+    <section class="tempo reports" id="reports" aria-labelledby="rep-h">
+      <header><h2 id="rep-h" data-t>Reports</h2><p data-t>What you listen to, and how much.</p></header>
+      <div id="repBody"></div>
+    </section>
+
+    <footer class="credits">
+      <p><span data-t>Samā'ī keeps everything in this browser. Save a backup file from More now and then.</span></p>
+      <p class="small"><span data-t>Built on</span> Disc Shelf (Pavel Troshkin), Interactive Record Player and Musical Interactions (Codrops), Cassette Tape Player (Sankar, design by Inspired Monster). <span data-t>Quran recitations from</span> <a href="https://mp3quran.net" target="_blank" rel="noopener">mp3quran.net</a>.</p>
+    </footer>
+  </main>
+
+  <!-- ===== Now playing dock ===== -->
+  <div class="dock" id="dock" hidden>
+    <button class="dock__art" id="dockArt" type="button" aria-label="Open the player" data-t-label><span class="mini-disc"></span></button>
+    <div class="dock__text"><b id="dockTitle" dir="auto"></b><span id="dockSub" dir="auto"></span></div>
+    <div class="dock__ctl">
+      <button type="button" id="dockPrev" aria-label="Previous" data-t-label><svg><use href="#i-prev"/></svg></button>
+      <button type="button" id="dockPlay" class="big" aria-label="Play" data-t-label><svg><use href="#i-play"/></svg></button>
+      <button type="button" id="dockNext" aria-label="Next" data-t-label><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="dock__seek"><span id="dockAt">0:00</span><input id="dockSeek" type="range" min="0" max="1000" value="0" aria-label="Position" data-t-label><span id="dockDur">0:00</span></div>
+    <div class="dock__more">
+      <button type="button" id="dockShuffle" aria-pressed="false" aria-label="Shuffle" data-t-label><svg><use href="#i-shuffle"/></svg></button>
+      <button type="button" id="dockRepeat" aria-pressed="false" aria-label="Repeat" data-t-label><svg><use href="#i-repeat"/></svg><i id="dockRepeatOne" hidden>1</i></button>
+      <button type="button" id="dockSpeed" aria-label="Speed" data-t-label>1×</button>
+      <button type="button" id="dockSleep" aria-label="Sleep timer" data-t-label><svg><use href="#i-moon"/></svg><i id="dockSleepLeft" hidden></i></button>
+      <button type="button" id="dockQueue" aria-label="Up next" data-t-label><svg><use href="#i-list"/></svg></button>
+      <input id="dockVol" type="range" min="0" max="100" value="100" aria-label="Volume" data-t-label>
+    </div>
+  </div>
+
+  <!-- ===== The record: single album view and the turntable ===== -->
+  <dialog class="record" id="record" aria-labelledby="recTitle">
+    <div class="single" id="single">
+      <button class="control-button control-button--back" type="button" id="recBack" aria-label="Back to the shop" data-t-label><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <div class="single__img"><img id="recCover" alt=""><span class="lp-peek" aria-hidden="true"></span></div>
+      <span class="number" id="recNumber">01<span class="number__total">12</span></span>
+      <h2 class="artist" id="recArtist" dir="auto"></h2>
+      <h3 class="title" id="recTitle" dir="auto"></h3>
+      <span class="year" id="recYear"></span>
+      <div class="controls">
+        <button class="control-button control-button--play" type="button" id="recPlay" aria-label="Play the record" data-t-label><svg class="icon"><use href="#i-play"/></svg></button>
+        <div class="controls__navigate">
+          <button class="control-button" type="button" id="recNext" aria-label="Next album" data-t-label><svg class="icon"><use href="#i-next"/></svg></button>
+          <button class="control-button" type="button" id="recPrev" aria-label="Previous album" data-t-label><svg class="icon"><use href="#i-prev"/></svg></button>
+        </div>
+      </div>
+      <ol class="single__tracks" id="recTracks"></ol>
+      <div class="single__acts" id="recActs"></div>
+    </div>
+    <div class="turntable" id="turntable" hidden>
+      <button class="control-button control-button--back" type="button" id="ttBack" aria-label="Back to the album" data-t-label><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <div class="tt-info"><h2 id="ttArtist" dir="auto"></h2><h3 id="ttTitle" dir="auto"></h3><span class="year" id="ttYear"></span><ol class="tt-tracks" id="ttTracks"></ol></div>
+      <div class="tt-deck">
+        <div class="tt-platter" id="ttPlatter"><div class="tt-vinyl" id="ttVinyl"><div class="tt-label" id="ttLabel"></div></div></div>
+        <div class="tt-arm" id="ttArm" aria-hidden="true"><span class="tt-arm__head"></span></div>
+        <div class="tt-name" id="ttName" dir="auto"></div>
+        <canvas class="tt-viz" id="ttViz" width="160" height="22" aria-hidden="true"></canvas>
+        <button class="tt-btn tt-btn--flip" type="button" id="ttFlip" aria-label="Other side" data-t-label><svg><use href="#i-vinyl"/></svg></button>
+        <button class="tt-btn tt-btn--play" type="button" id="ttPlay" aria-label="Play or stop" data-t-label><svg><use href="#i-stop"/></svg></button>
+      </div>
+      <div class="tt-fx" role="group" aria-label="Room" data-t-label>
+        <button type="button" data-room="0" aria-pressed="true" aria-label="Straight" data-t-label><svg><use href="#i-room0"/></svg></button>
+        <button type="button" data-room="1" aria-pressed="false" aria-label="Acoustic room" data-t-label><svg><use href="#i-room1"/></svg></button>
+        <button type="button" data-room="2" aria-pressed="false" aria-label="Cathedral" data-t-label><svg><use href="#i-room2"/></svg></button>
+        <button type="button" data-room="3" aria-pressed="false" aria-label="Stadium" data-t-label><svg><use href="#i-room3"/></svg></button>
+        <hr>
+        <button type="button" id="ttNoise" aria-pressed="true" aria-label="Vinyl crackle" data-t-label><svg><use href="#i-vinyl"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Edit an album ===== -->
+  <dialog class="sheet" id="edit" aria-labelledby="edit-h">
+    <form method="dialog" id="editForm">
+      <header><h2 id="edit-h" data-t>Album</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form">
+        <div class="cover-pick"><img id="eCover" alt=""><label class="pill"><span data-t>Cover picture</span><input type="file" id="eCoverFile" accept="image/*" hidden></label><button type="button" class="pill ghost" id="eCoverClear" data-t>No picture</button></div>
+        <label><span data-t>Kind</span><select name="kind"><option value="song" data-t>Songs</option><option value="music" data-t>Music</option><option value="nasheed" data-t>Anasheed</option><option value="quran" data-t>Quran</option></select></label>
+        <label><span data-t>Title</span><input name="title" required dir="auto"></label>
+        <label><span data-t>Artist</span><input name="artist" dir="auto" list="artists"></label>
+        <datalist id="artists"></datalist>
+        <div class="row"><label><span data-t>Year</span><input name="year" inputmode="numeric" maxlength="4"></label><label><span data-t>Genre</span><input name="genre" dir="auto"></label></div>
+        <fieldset class="checks"><legend data-t>Lists</legend>
+          <label><input type="checkbox" name="fav"> <span data-t>Most loved</span></label>
+          <label><input type="checkbox" name="have"> <span data-t>I have it</span></label>
+          <label><input type="checkbox" name="want"> <span data-t>To listen</span></label>
+        </fieldset>
+        <label><span data-t>Links (one per line: name - address)</span><textarea name="links" rows="2" dir="ltr" placeholder="YouTube - https://…"></textarea></label>
+        <label><span data-t>Notes</span><textarea name="notes" rows="2" dir="auto"></textarea></label>
+        <div class="tracks-edit"><h3 data-t>Tracks</h3><ol id="eTracks"></ol>
+          <div class="row"><label class="pill"><span data-t>Add audio files</span><input type="file" id="eFiles" accept="audio/*" multiple hidden></label><button type="button" class="pill ghost" id="eAddLink" data-t>Add a link</button></div></div>
+      </div>
+      <footer><button type="button" class="pill danger" id="eDelete" data-t>Delete</button><span class="grow"></span><button class="pill ghost" value="cancel" data-t>Cancel</button><button class="pill solid" value="save" id="eSave" data-t>Save</button></footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Import audio ===== -->
+  <dialog class="sheet" id="importBox" aria-labelledby="imp-h">
+    <form method="dialog">
+      <header><h2 id="imp-h" data-t>Import audio</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form">
+        <p data-t>Files stay in this browser, so they play without internet. Tags (title, artist, album, cover) are read from MP3 files; other files are named from their file names.</p>
+        <label><span data-t>They are</span><select id="impKind"><option value="song" data-t>Songs</option><option value="music" data-t>Music</option><option value="nasheed" data-t>Anasheed</option><option value="quran" data-t>Quran</option></select></label>
+        <label class="check"><input type="checkbox" id="impFav"> <span data-t>Put them on the Most loved shelf</span></label>
+        <div class="drop" id="drop"><p data-t>Drop audio files or a folder here</p>
+          <div class="row"><label class="pill solid"><span data-t>Choose files</span><input type="file" id="impFiles" accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" multiple hidden></label>
+          <label class="pill"><span data-t>Choose a folder</span><input type="file" id="impDir" webkitdirectory multiple hidden></label></div></div>
+        <progress id="impBar" hidden></progress><p id="impState" aria-live="polite"></p>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Quick list ===== -->
+  <dialog class="sheet" id="quickBox" aria-labelledby="quick-h">
+    <form method="dialog">
+      <header><h2 id="quick-h" data-t>Add a list to listen to later</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form">
+        <p data-t>One per line: title - artist. Columns pasted from Excel work too.</p>
+        <label><span data-t>They are</span><select id="quickKind"><option value="song" data-t>Songs</option><option value="music" data-t>Music</option><option value="nasheed" data-t>Anasheed</option></select></label>
+        <textarea id="quickText" rows="8" dir="auto" placeholder="طلع البدر علينا - سامي يوسف"></textarea>
+      </div>
+      <footer><span class="grow"></span><button class="pill ghost" value="cancel" data-t>Cancel</button><button class="pill solid" value="add" id="quickAdd" data-t>Add</button></footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Link ===== -->
+  <dialog class="sheet" id="linkBox" aria-labelledby="link-h">
+    <form method="dialog">
+      <header><h2 id="link-h" data-t>Add a link</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form">
+        <p data-t>A direct link to an audio file (.mp3, .m4a…) plays here. A page (YouTube, Spotify, Anghami) is kept as a link to open.</p>
+        <label><span data-t>Address</span><input id="linkUrl" type="url" dir="ltr" required placeholder="https://…"></label>
+        <label><span data-t>Title</span><input id="linkTitle" dir="auto"></label>
+        <label><span data-t>Artist</span><input id="linkArtist" dir="auto"></label>
+        <label><span data-t>Kind</span><select id="linkKind"><option value="song" data-t>Songs</option><option value="music" data-t>Music</option><option value="nasheed" data-t>Anasheed</option><option value="quran" data-t>Quran</option></select></label>
+      </div>
+      <footer><span class="grow"></span><button class="pill ghost" value="cancel" data-t>Cancel</button><button class="pill solid" value="add" data-t>Add</button></footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Up next ===== -->
+  <dialog class="sheet" id="queueBox" aria-labelledby="queue-h">
+    <form method="dialog">
+      <header><h2 id="queue-h" data-t>Up next</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <ol class="queue" id="queueList"></ol>
+      <footer><button type="button" class="pill ghost" id="queueClear" data-t>Clear</button><span class="grow"></span><button class="pill solid" value="ok" data-t>Done</button></footer>
+    </form>
+  </dialog>
+
+  <!-- ===== Install / offline ===== -->
+  <dialog class="sheet" id="appBox" aria-labelledby="app-h">
+    <form method="dialog">
+      <header><h2 id="app-h" data-t>Install Samā'ī</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form">
+        <div class="shots" id="appShots"></div>
+        <p data-t>Samā'ī installs like an app on a phone or computer, opens without internet, and plays in the background with lock-screen controls.</p>
+        <ol class="how" id="appHow"></ol>
+        <p id="appState"></p><progress id="appBar" hidden></progress>
+        <p id="appStore"></p>
+      </div>
+      <footer><button type="button" class="pill ghost" id="appSave" hidden data-t>Save for offline now</button><span class="grow"></span><button type="button" class="pill solid" id="appGo" hidden data-t>Install</button></footer>
+    </form>
+  </dialog>
+
+  <!-- ===== About ===== -->
+  <dialog class="sheet" id="aboutBox" aria-labelledby="about-h">
+    <form method="dialog">
+      <header><h2 id="about-h" data-t>About and credits</h2><button class="x" value="cancel" aria-label="Close" data-t-label><svg><use href="#i-close"/></svg></button></header>
+      <div class="form prose" id="aboutText"></div>
+    </form>
+  </dialog>
+
+  <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button type="button" id="toastAct" hidden></button></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/id3.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/quran-data.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/vendor/siriwave.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shelf.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/cassette.js"></script>
+  <script src="js/quran.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>

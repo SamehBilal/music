@@ -1,0 +1,188 @@
+/* Most loved: Disc Shelf · Reactive CSS by Pavel Troshkin (https://codepen.io/editor/Maseone/pen/01a1db16-3225-717f-b821-64edce8546ab),
+   with its v2 glint and glossy floor. Changes: --i (set on each case) stands in for sibling-index(); the states come from
+   js/shelf.js (--sel, --open and the is-sel, is-open, spin and tried classes) instead of Reactive CSS; the backdrop is two
+   blurred layers; the case's actions sit under the titles. */
+@property --sel { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --open { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --d { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ad { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --L { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --R { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --C { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.library {
+  --W: clamp(150px, min(30vw, 38dvh), 300px);
+  --H: var(--W);
+  --S: calc(var(--W) * 0.075);
+  --sp: calc(var(--S) + 5px);
+  --sh: calc(var(--H) * 1.55);
+  --floor: calc(var(--sh) / 2 + var(--H) / 2);
+  position: relative; isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr calc(var(--H) * 1.55) auto auto 1fr auto;
+  gap: 8px;
+  min-block-size: max(560px, calc(100dvh - 64px));
+  padding: 18px 24px 20px;
+  user-select: none; -webkit-user-select: none;
+  overflow: clip;
+  color: white;
+  font: 500 15px/1.35 system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+}
+.library .backdrops { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: oklch(14% 0.01 270); }
+.library .backdrops div {
+  position: absolute; inset: -60px;
+  background:
+    radial-gradient(60% 50% at 50% 42%, oklch(55% 0.16 var(--h) / 0.5), transparent 70%),
+    linear-gradient(oklch(12% 0.02 var(--h) / 0.5), oklch(10% 0.02 var(--h) / 0.88)),
+    var(--img) center / cover;
+  filter: blur(36px) saturate(1.15);
+  opacity: 0; transition: opacity 700ms ease;
+}
+.library .backdrops div.on { opacity: 1; }
+.library .streaks {
+  position: absolute; inset: -6% 0; z-index: -1; inline-size: 100%; block-size: 112%; pointer-events: none;
+  fill: none; stroke: oklch(92% 0.05 300 / 0.2); stroke-width: 2; stroke-linecap: round;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.library .streaks path:nth-child(2) { stroke-width: 1.4; stroke: oklch(92% 0.05 300 / 0.14); }
+.library .streaks path:nth-child(3) { stroke-width: 1; stroke: oklch(92% 0.05 300 / 0.12); }
+@keyframes drift { to { translate: 0 36px; } }
+
+.library .top { grid-row: 1; display: flex; justify-content: space-between; align-items: center; color: oklch(100% 0 0 / 0.8); font-weight: 650; }
+.brand-s { display: inline-flex; align-items: center; gap: 9px; margin: 0; font: 700 16px/1 Quicksand, "Noto Sans Arabic", sans-serif; letter-spacing: 0.02em; }
+.brand-s i { inline-size: 18px; }
+.library .count { margin: 0; font-variant-numeric: tabular-nums; color: oklch(100% 0 0 / 0.6); }
+.library .count b { color: white; }
+
+.shelf { grid-row: 3; position: relative; outline: none; touch-action: pan-y; cursor: grab; }
+.shelf.dragging { cursor: grabbing; }
+.library:has(:is(.shelf, .open-hit):focus-visible) .keys { color: white; }
+.library:has(:is(.shelf, .open-hit):focus-visible) .keys kbd { background: oklch(100% 0 0 / 0.24); border-color: oklch(100% 0 0 / 0.45); }
+.cases { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; perspective: 1500px; perspective-origin: 50% 50%; transform-style: preserve-3d; }
+
+.case {
+  --d: calc(var(--i) - var(--sel));
+  --ad: max(var(--d), -1 * var(--d));
+  --L: clamp(0, -1 * var(--d), 1);
+  --R: clamp(0, var(--d), 1);
+  --C: calc(1 - var(--L) - var(--R));
+  --x: calc(var(--R) * (var(--W) * 0.52 + 70px + (var(--d) - 1) * var(--W) * 0.3) - var(--L) * (var(--W) * 0.5 + 60px + (var(--ad) - 1) * var(--sp)) + var(--C) * var(--open) * var(--W) * 0.24);
+  position: absolute; inset: 50% auto auto 50%;
+  inline-size: var(--W); block-size: var(--H);
+  margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2);
+  transform-style: preserve-3d;
+  transform: translateX(var(--x)) translateZ(calc(var(--C) * (70px + var(--open) * 90px))) rotateY(calc(var(--L) * 90deg - var(--R) * 58deg)) scale(calc(1 - (1 - var(--C)) * 0.1));
+  --fade: calc((1 - var(--open) * (1 - var(--C))) * clamp(0, 14 - var(--ad), 1));
+  transition: transform 650ms cubic-bezier(0.2, 0.85, 0.25, 1);
+  cursor: pointer;
+}
+.case .box > :not(.cover), .case .out, .case .in { opacity: var(--fade); transition: opacity 400ms; }
+.case .pick { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); border: 0; padding: 0; }
+.case .box { position: absolute; inset: 0; transform-style: preserve-3d; }
+.case .box > * { position: absolute; }
+.case .cover { inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transform: translateZ(calc(var(--S) / 2)) rotateY(calc(var(--C) * var(--open) * -158deg)); transition: transform 800ms cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--open) * 120ms); }
+.case .out, .case .in { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 3px; }
+.case .out { background: oklch(20% 0.03 var(--h)); box-shadow: 0 30px 60px -20px oklch(0% 0 0 / 0.7); }
+.case .out img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; pointer-events: none; }
+.case .out .hinge { position: absolute; inset: 0 auto 0 0; inline-size: 7%; background: repeating-linear-gradient(oklch(100% 0 0 / 0.18) 0 1px, oklch(0% 0 0 / 0.25) 1px 3px); box-shadow: inset -1px 0 0 oklch(100% 0 0 / 0.35); }
+.case .out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, oklch(100% 0 0 / 0.22), transparent 30% 62%, oklch(100% 0 0 / 0.1)); box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.25); }
+.case .art { position: absolute; inset: auto 0 0 7%; display: grid; gap: 2px; margin: 0; padding: 9% 8% 7%; background: linear-gradient(transparent, oklch(10% 0.02 var(--h) / 0.8)); }
+.case .art b { font-size: calc(var(--W) * 0.085); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+.case .art span { font-size: calc(var(--W) * 0.045); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.8; }
+.case .in {
+  transform: rotateY(180deg); display: grid; align-content: start; gap: 5%; padding: 8% 9%;
+  background: oklch(95% 0.015 var(--h)); color: oklch(25% 0.04 var(--h)); font-size: calc(var(--W) * 0.042);
+}
+.case .in .notes-title { margin: 0; font-size: 1.5em; font-weight: 800; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.case .in ol { display: grid; gap: 0.4em; margin: 0; padding: 0; list-style: none; }
+.case .in li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8em; align-items: baseline; padding-block-end: 0.35em; border-block-end: 1px solid oklch(from currentColor l c h / 0.15); }
+.case .in li button { all: unset; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 3px; }
+.case .in li button:hover, .case .in li button:focus-visible { color: oklch(45% 0.2 var(--h)); text-decoration: underline; }
+.case .in li span, .case .in li small { font-variant-numeric: tabular-nums; opacity: 0.6; font-size: 0.85em; }
+.case .in .notes-foot { margin: 0; font-size: 0.8em; opacity: 0.65; }
+.case .spine {
+  inset: 0 auto 0 calc(var(--S) / -2); inline-size: var(--S); transform: rotateY(-90deg);
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 9px 0;
+  background: linear-gradient(90deg, oklch(26% 0.07 var(--h)), oklch(34% 0.09 var(--h)) 50%, oklch(24% 0.07 var(--h)));
+  box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 0.14);
+}
+.case .spine b { writing-mode: vertical-rl; font-size: clamp(9px, calc(var(--S) * 0.5), 12px); font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; max-block-size: 80%; }
+.case .spine span { writing-mode: vertical-rl; font-size: clamp(8px, calc(var(--S) * 0.38), 10px); opacity: 0.65; font-variant-numeric: tabular-nums; }
+.case .edge { inset: 0 auto 0 calc(var(--W) - var(--S) / 2); inline-size: var(--S); transform: rotateY(90deg); background: oklch(80% 0.01 var(--h)); }
+.case .lid { inset: calc(var(--S) / -2) 0 auto; block-size: var(--S); transform: rotateX(90deg); background: oklch(88% 0.01 var(--h)); }
+.case .base { inset: auto 0 calc(var(--S) / -2); block-size: var(--S); transform: rotateX(-90deg); background: oklch(60% 0.01 var(--h)); }
+.case .tray {
+  inset: 0; transform: translateZ(calc(var(--S) / -2 + 1px)); transform-style: preserve-3d; border-radius: 3px;
+  background: radial-gradient(circle, oklch(28% 0.01 260) 12%, oklch(18% 0.01 260) 13% 46%, oklch(24% 0.01 260) 47%), oklch(16% 0.01 260);
+}
+.case .disc {
+  position: absolute; inset: 6%; border-radius: 50%; overflow: hidden;
+  transform: translateX(calc(var(--C) * var(--open) * var(--W) * 0.5)) translateZ(calc(var(--C) * var(--open) * (var(--S) + 4px)));
+  transition: transform 900ms cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--open) * 450ms);
+  mask: radial-gradient(circle, transparent 7%, black 7.5%); box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.25);
+}
+.case .disc img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.case .disc i { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, oklch(92% 0 0) 14%, transparent 14.5% 46%, oklch(100% 0 0 / 0.1) 47%),
+    conic-gradient(from 20deg, oklch(100% 0 0 / 0), oklch(85% 0.12 200 / 0.35), oklch(100% 0 0 / 0) 25%, oklch(85% 0.12 330 / 0.35), oklch(100% 0 0 / 0) 50%, oklch(88% 0.12 90 / 0.3), oklch(100% 0 0 / 0) 75%, oklch(85% 0.12 200 / 0.35)); }
+.case.spin .disc img { animation: spin 5s linear infinite; }
+.case.spin.playing .disc img { animation-duration: 2s; }
+/* The inside and the tray are drawn on the chosen case only (each 3D face is a layer of its own). */
+.case .in, .case .tray { visibility: hidden; }
+.case.is-sel .in, .case.is-sel .tray { visibility: visible; }
+
+.open-hit { position: absolute; inset: 50% auto auto 50%; z-index: 5; inline-size: var(--W); block-size: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2); border: 0; padding: 0; background: none; cursor: pointer; border-radius: 4px; translate: calc(var(--open) * var(--W) * 0.24) 0; transition: translate 650ms cubic-bezier(0.2, 0.85, 0.25, 1); outline: none; }
+/* Open, the click goes through to the tracklist on the inside of the cover; the disc's half closes it. */
+.library.is-open .open-hit { inline-size: calc(var(--W) * 0.5); translate: calc(var(--W) * 0.74) 0; }
+.library.is-empty .open-hit, .library.is-empty .hint, .library.is-empty .keys { display: none; }
+
+.library .titles { grid-row: 4; display: grid; justify-items: center; text-align: center; }
+.library .titles div { --d: calc(var(--i) - var(--sel)); grid-area: 1 / 1; opacity: clamp(0, 1 - max(var(--d), -1 * var(--d)) * 1.5, 1); translate: calc(var(--d) * 14px) 0; transition: opacity 350ms, translate 450ms; max-inline-size: 90vw; }
+.library .titles h2 { margin: 0; font-size: clamp(22px, 3.4vw, 34px); font-weight: 750; letter-spacing: -0.025em; }
+.library .titles p { margin: 0; color: oklch(100% 0 0 / 0.65); font-size: 14px; }
+.case-actions { grid-row: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; --solid-bg: white; --solid-ink: #15151c; color: white; }
+.case-actions .pill { border-color: oklch(100% 0 0 / .35); }
+
+.library .keys { grid-row: 7; display: flex; justify-content: center; gap: 22px; color: oklch(100% 0 0 / 0.7); font-size: 13px; }
+.library .keys > span { display: inline-flex; align-items: center; gap: 6px; }
+.library .keys kbd { display: inline-grid; place-items: center; min-inline-size: 24px; block-size: 24px; padding-inline: 6px; border-radius: 6px; background: oklch(100% 0 0 / 0.12); border: 1px solid oklch(100% 0 0 / 0.2); box-shadow: 0 2px 0 oklch(0% 0 0 / 0.4); font: 600 12px/1 system-ui, sans-serif; color: white; }
+.library .keys .when-open { display: none; }
+.library.is-open .keys .when-open { display: inline-flex; }
+.library.is-open .keys .when-shut { display: none; }
+.library .close { position: absolute; inset: 16px 20px auto auto; padding: 8px 14px; border: 1px solid oklch(100% 0 0 / 0.3); border-radius: 999px; background: oklch(0% 0 0 / 0.35); color: white; font-size: 13px; font-weight: 650; backdrop-filter: blur(8px); opacity: var(--open); visibility: hidden; transition: opacity 300ms; }
+.library.is-open .close { visibility: visible; }
+
+.library .hint {
+  --hint: oklch(85% 0.02 270);
+  position: absolute; inset: auto calc(50% + var(--W) * 0.5 + 40px) 6% auto; margin: 0;
+  color: var(--hint); z-index: 6; font: 400 clamp(22px, 3.4vmin, 30px)/1 "Gochi Hand", "Comic Sans MS", cursive;
+  pointer-events: none; transition: opacity 500ms, translate 500ms;
+}
+.library .hint svg { position: absolute; inset: auto -10px calc(100% + 4px) auto; block-size: clamp(40px, 6vmin, 56px); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4px; stroke-linecap: round; stroke-linejoin: round; animation: hint-bob 2.4s ease-in-out infinite; }
+.library .hint .label { display: inline-block; max-inline-size: 8em; text-wrap: balance; rotate: -4deg; text-shadow: 0 2px 12px oklch(0% 0 0 / 0.85); }
+.library .hint .on-touch { display: none; }
+@media (hover: none) { .library .hint .on-hover { display: none; } .library .hint .on-touch { display: inline; } }
+.library.tried .hint { opacity: 0; translate: 0 8px; }
+@keyframes hint-bob { 50% { translate: -4px 2px; } }
+.shelf-empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; cursor: default; }
+.shelf-empty p { margin: 0; font: 400 clamp(22px, 3.4vmin, 32px)/1.2 "Gochi Hand", "Markazi Text", cursive; color: oklch(90% 0.02 270); }
+.shelf-empty .sub { font: 500 15px/1.4 system-ui, "Noto Sans Arabic", sans-serif; color: oklch(100% 0 0 / .6); }
+
+/* v2: the glint on the chosen case, and the glossy floor. */
+.case .out::before { content: ""; position: absolute; inset: -30% -60%; z-index: 3; pointer-events: none; background: linear-gradient(105deg, transparent 40%, oklch(100% 0 0 / 0.22) 45%, oklch(100% 0 0 / 0.85) 50%, oklch(100% 0 0 / 0.22) 55%, transparent 60%); mix-blend-mode: screen; translate: -70% 0; }
+.case.is-sel .out::before { animation: glint 4.8s cubic-bezier(0.45, 0.05, 0.35, 1) -1.4s infinite; }
+@keyframes glint { 0%, 48% { translate: -70% 0; } 80%, 100% { translate: 70% 0; } }
+.library .mirror { position: absolute; inset: var(--floor) 0 auto; block-size: calc(var(--H) * 0.9); overflow: hidden; pointer-events: none; mask: linear-gradient(black, oklch(0% 0 0 / 0.35) 35%, transparent 85%); opacity: 0.5; }
+.library .mirror::before { content: ""; position: absolute; inset: 0 8% auto; block-size: 1px; z-index: 1; background: linear-gradient(90deg, transparent, oklch(100% 0 0 / 0.35) 30% 70%, transparent); }
+.library .reflect { inset: calc(-1 * var(--floor)) 0 auto; block-size: var(--sh); transform-origin: 50% var(--floor); transform: scaleY(-1); }
+.library .reflect .case { cursor: default; }
+
+@media (width < 640px) {
+  .library { padding: 14px 12px 16px; }
+  .library .keys { gap: 12px; font-size: 12px; }
+  .library .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case .disc img, .library .hint svg, .library .streaks, .case.is-sel .out::before { animation: none !important; }
+  .case, .case .cover, .case .disc { transition-duration: 1ms; }
+}
