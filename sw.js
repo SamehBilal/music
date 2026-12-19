@@ -1,7 +1,7 @@
 // The saved copy of the page opens first, so it doesn't wait for the connection, and it works offline.
 // VERSION is a fingerprint of the files below. After changing any of them run: node tests/sw.test.js --stamp
 // Audio is never cached here: imported files and saved recitations live in IndexedDB, and streams pass straight through.
-const VERSION = '9a8f1062cb';
+const VERSION = '81347c7e8c';
 const NAME = 'samai-' + VERSION;
 const FILES = [
   'index.html',

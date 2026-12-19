@@ -309,3 +309,27 @@ body.has-dock { padding-bottom: calc(var(--dock) + 24px + env(safe-area-inset-bo
 .tt-name { border: 1px solid var(--edge); border-radius: 99px; background: var(--fill); padding: 5px 10px; font-family: var(--sans); }
 .brand span { letter-spacing: .34em !important; }
 #qFav[aria-pressed="true"] svg, .img-wrap .fav, .tape__fav { fill: var(--stop); stroke: var(--stop); }
+
+/* ---------- Islamic drawings: the eight-point star tile of Midad (midad.com), behind Anasheed, the Quran and the
+   foot of the page; the top of the Quran as Midad's green banner with gold. ---------- */
+:root { --midad-green: #1E5A3A; --midad-gold: #E6C27A;
+  --stars-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23141414' stroke-opacity='.09' stroke-width='1.4'%3E%3Cpolygon points='96.00,48.00 81.94,62.06 81.94,81.94 62.06,81.94 48.00,96.00 33.94,81.94 14.06,81.94 14.06,62.06 0.00,48.00 14.06,33.94 14.06,14.06 33.94,14.06 48.00,0.00 62.06,14.06 81.94,14.06 81.94,33.94'/%3E%3Cpolygon points='72.00,48.00 64.97,55.03 64.97,64.97 55.03,64.97 48.00,72.00 40.97,64.97 31.03,64.97 31.03,55.03 24.00,48.00 31.03,40.97 31.03,31.03 40.97,31.03 48.00,24.00 55.03,31.03 64.97,31.03 64.97,40.97'/%3E%3C/svg%3E");
+  --stars-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1.4'%3E%3Cpolygon points='96.00,48.00 81.94,62.06 81.94,81.94 62.06,81.94 48.00,96.00 33.94,81.94 14.06,81.94 14.06,62.06 0.00,48.00 14.06,33.94 14.06,14.06 33.94,14.06 48.00,0.00 62.06,14.06 81.94,14.06 81.94,33.94'/%3E%3Cpolygon points='72.00,48.00 64.97,55.03 64.97,64.97 55.03,64.97 48.00,72.00 40.97,64.97 31.03,64.97 31.03,55.03 24.00,48.00 31.03,40.97 31.03,31.03 40.97,31.03 48.00,24.00 55.03,31.03 64.97,31.03 64.97,40.97'/%3E%3C/svg%3E"); }
+.tapes, .quran, .credits { background-image: var(--stars-ink); background-size: 96px 96px; background-position: center top; }
+.q-hero { margin: 40px var(--side) 0; padding: 56px clamp(20px, 5vw, 64px) 48px; border-radius: 26px; overflow: hidden;
+  background: var(--midad-green) var(--stars-light) center / 96px 96px; color: #fff; box-shadow: var(--float); }
+.q-hero h2 { color: #fff !important; }
+.q-kicker, .q-now { color: rgb(255 255 255 / .82) !important; }
+.q-now:not(:empty) { color: var(--midad-gold) !important; font-weight: 700; }
+.q-reciter label { color: rgb(255 255 255 / .82); }
+.q-reciter input, .q-reciter select { border-color: transparent; background-color: #fff; }
+#qFav { border-color: transparent; background: #fff; }
+#qContinue { background: var(--midad-gold); border-color: var(--midad-gold); color: var(--midad-green); }
+#qContinue:hover { background: #fff; border-color: #fff; color: var(--midad-green); }
+.q-tools .pill:not(#qContinue) { border-color: transparent; background: #fff; color: var(--ink); }
+.q-tools .pill:not(#qContinue):hover, .q-tools .pill[aria-pressed="true"] { background: var(--midad-gold); color: var(--midad-green); }
+.q-down { color: var(--midad-gold); }
+.q-wave canvas { filter: grayscale(1) brightness(1.8); mix-blend-mode: screen; opacity: .7; }
+.q-hifz { margin-top: 28px; }
+@media (width < 768px) { .q-hero { margin-top: 24px; padding: 40px 16px 32px; } }
+.q-kicker { color: var(--midad-gold) !important; }

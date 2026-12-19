@@ -16,7 +16,8 @@ memorisation are only filled in when there are none yet. More → Remove sample 
 The whole page follows the books app (Maktabty): warm paper and ink, the name in the middle of the top bar with the
 section tabs under it, cream capsule buttons with the chosen one in solid ink, Noto Kufi Arabic with Amiri for titles,
 paper grain and ink pointers. It all lives in `css/paper.css`, loaded after the section sheets, so each template keeps
-its own shapes and movement.
+its own shapes and movement. Anasheed, the Quran and the foot of the page carry the eight-point star tile of
+Midad (midad.com), and the top of the Quran is Midad's green banner with gold.
 
 ## Sections
 - **Most loved**: the albums, tapes and reciters marked ♥, on a 3D CD shelf. Drag or swipe it, arrow keys browse,
